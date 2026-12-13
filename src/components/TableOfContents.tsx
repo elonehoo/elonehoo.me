@@ -42,7 +42,7 @@ export function TableOfContents({ pathname }: { pathname: string }) {
     return null
 
   return (
-    <nav className="op-0 lg:fixed lg:right-12 lg:top-12 lg:op-100" aria-label="文章目录">
+    <nav className="toc op-0 lg:fixed lg:right-12 lg:top-12 lg:op-100" aria-label="文章目录">
       <span className="text-gray-11">Toc</span>
       <ul className="m-0 list-none p-0">
         {headings.map(heading => (

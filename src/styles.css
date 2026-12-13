@@ -27,8 +27,48 @@ button {
 }
 
 .site-background {
+  /* Keep the full canvas, including the drifting leaves, clear of the text column. */
+  --tree-size: min(19vw, 32svh, 19rem, (100vw - 41rem) * .65);
+  --tree-bottom: max(4rem, env(safe-area-inset-bottom));
   background-image: linear-gradient(90deg, #fff, rgba(255, 255, 255, .63)), url('/assets/noise.svg'), linear-gradient(hsl(var(--theme-action)) 1px, transparent 0), linear-gradient(90deg, hsl(var(--theme-action)) 1px, #fff 0);
   background-size: auto, auto, 20px 20px, 20px 20px;
+}
+
+.pixel-tree {
+  position: fixed;
+  right: max(3rem, env(safe-area-inset-right));
+  bottom: var(--tree-bottom);
+  width: var(--tree-size);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.pixel-tree canvas {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 767px), (max-height: 419px) {
+  .site-background {
+    --tree-size: min(24vw, 6rem);
+    --tree-bottom: max(.75rem, env(safe-area-inset-bottom));
+    isolation: isolate;
+  }
+
+  .pixel-tree {
+    right: max(.5rem, env(safe-area-inset-right));
+    z-index: -1;
+    opacity: .18;
+  }
+}
+
+@media (min-width: 1024px) {
+  .toc {
+    max-height: round(down, 100dvh - 4rem - var(--tree-bottom) - var(--tree-size), 1lh);
+    overflow-y: auto;
+  }
 }
 
 .dark .site-background {

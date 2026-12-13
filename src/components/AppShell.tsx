@@ -3,6 +3,7 @@ import { useRouterState } from '@tanstack/react-router'
 import { ArrowLeft, ArrowUp } from 'lucide-react'
 import { siteConfig, socialLinks } from '../config'
 import { NewsletterSubscribe } from './NewsletterSubscribe'
+import { PixelTree } from './PixelTree'
 import { SocialIcon } from './SocialIcon'
 import { TableOfContents } from './TableOfContents'
 
@@ -95,6 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
       </div>
+      <PixelTree />
     </div>
   )
 }
