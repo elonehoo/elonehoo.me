@@ -8,6 +8,7 @@ interface DemoModule {
 
 // The registry remains explicit so every demo is split into its own browser chunk.
 const demoComponents: Record<string, ReturnType<typeof lazy>> = {
+  '0055.country-menu': lazy(() => import('./interactive/country-menu') as Promise<DemoModule>),
   '0009.graph-slider': lazy(() => import('./interactive/0009.graph-slider') as Promise<DemoModule>),
   '0011.craft-motion': lazy(() => import('./static-a/0011.craft-motion') as Promise<DemoModule>),
   '0012.craft-tab-bar': lazy(() => import('./static-a/0012.craft-tab-bar') as Promise<DemoModule>),
@@ -67,7 +68,7 @@ export function DemoRenderer({ name }: { name?: string }) {
   }
 
   return (
-    <DemoFrame tall={name === '0040.100-22'}>
+    <DemoFrame tall={name === '0040.100-22' || name === '0055.country-menu'}>
       <Suspense fallback={<span className="text-sm text-gray-9">Loading…</span>}>
         <Demo />
       </Suspense>
