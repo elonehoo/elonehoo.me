@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import type { ContentRecord } from '../content'
 import { Link } from '@tanstack/react-router'
 import dayjs from 'dayjs'
+import { lazy, Suspense } from 'react'
 import ReactMarkdown from 'react-markdown'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypeRaw from 'rehype-raw'
@@ -14,7 +15,10 @@ import { navigation } from '../config'
 import { getSectionRecords, groupRecordsByYear } from '../content'
 import { rehypeShikiVitesse } from '../lib/shiki-rehype'
 import { DemoRenderer } from './demos/DemoRenderer'
+import { TypographyInlineControl } from './demos/typography/InlineControls'
 import { HoSignature } from './HoSignature'
+
+const TypographyFigure = lazy(() => import('./demos/typography'))
 
 function remarkContentDirectives() {
   return (tree: unknown) => {
@@ -30,6 +34,8 @@ function remarkContentDirectives() {
         'lang-tag': 'lang-tag',
         'link-list': 'link-list',
         'list': 'navigation-list',
+        'typo-control': 'typo-control',
+        'typography-figure': 'typography-figure',
       }
 
       if (node.name === 'br') {
@@ -49,7 +55,7 @@ function remarkContentDirectives() {
         'data-directive': node.name,
       }
 
-      if (parent?.type === 'paragraph' && parent.children?.length === 1 && hName !== 'span') {
+      if (parent?.type === 'paragraph' && parent.children?.length === 1 && hName !== 'span' && hName !== 'typo-control') {
         parent.data = { hName, hProperties }
         parent.children = []
         return
@@ -119,7 +125,7 @@ function NavigationList() {
         <Link
           key={item.link}
           to={item.link as never}
-          className="navigation-link flex w-fit cursor-pointer items-center gap-x-0.5 rounded-sm border border-gray-6 px-1.5 py-1 text-sm font-medium text-gray-8 hover:border-action hover:bg-action hover:text-gray-1"
+          className="navigation-link flex w-fit cursor-pointer items-center gap-x-0.5 rounded-sm border border-gray-6 px-2 py-1 text-[0.875rem] font-medium leading-[1.35] text-gray-11 transition-colors hover:border-action hover:bg-action hover:text-gray-1"
         >
           {item.text}
           <NavigationArrowIcon />
@@ -149,18 +155,18 @@ function DocumentList({ record }: { record: ContentRecord }) {
           <OutlineYear value={group.year} />
           <div>
             {group.records.map(item => (
-              <div key={item.path} className="group mt-4 flex flex-col">
-                <div className="flex justify-between gap-x-4 md:gap-x-8">
+              <div key={item.path} className="group mt-3.5 flex flex-col">
+                <div className="flex items-baseline justify-between gap-x-4 md:gap-x-8">
                   {item.meta.upcoming === true
                     ? (
-                        <span className="inline-flex items-center gap-x-1.5">
+                        <span className="inline-flex items-baseline gap-x-1.5">
                           <a aria-disabled="true" tabIndex={-1}>{item.title}</a>
-                          <span className="rounded-sm bg-gray-3 px-1 py-0.5 text-xs text-gray-9">upcoming</span>
+                          <span className="rounded-sm bg-gray-3 px-1.5 py-0.5 text-[0.75rem] tracking-[0.02em] text-gray-9">upcoming</span>
                         </span>
                       )
                     : <Link to={item.path as never}>{item.title}</Link>}
                   {item.date && (
-                    <time className="hidden text-gray-9 group-hover:text-gray-12 md:block" dateTime={item.date}>
+                    <time className="hidden shrink-0 text-[0.8125rem] tabular-nums text-gray-9 transition-colors group-hover:text-gray-12 md:block" dateTime={item.date}>
                       {dayjs(item.date).format('M月D日')}
                     </time>
                   )}
@@ -193,9 +199,9 @@ function LinkList({ record }: { record: ContentRecord }) {
           <OutlineYear value={name} small />
           <div>
             {items.map(item => (
-              <div key={`${name}-${item.name}`} className="group mt-4 flex flex-col">
-                <a href={item.link} target="_blank" rel="noreferrer">{item.name}</a>
-                <span className="mt-2">{item.desc}</span>
+              <div key={`${name}-${item.name}`} className="group mt-5 flex flex-col items-start">
+                <a className="w-fit" href={item.link} target="_blank" rel="noreferrer">{item.name}</a>
+                {item.desc && <span className="mt-1.5 text-[0.9375rem] leading-[1.68] text-gray-11 text-pretty">{item.desc}</span>}
               </div>
             ))}
           </div>
@@ -290,6 +296,14 @@ export function MarkdownContent({ record }: { record: ContentRecord }) {
     'tweet': ({ id }: { id?: string }) => id
       ? <a className="github-card" href={`https://x.com/i/status/${id}`} target="_blank" rel="noreferrer">View post on X</a>
       : null,
+    'typo-control': ({ kind, target, children }: { kind?: string, target?: string, children?: ReactNode }) => (
+      <TypographyInlineControl kind={kind} target={target}>{children}</TypographyInlineControl>
+    ),
+    'typography-figure': ({ name }: { name?: string }) => (
+      <Suspense fallback={<div className="my-6 h-44 w-full rounded-xl bg-gray-2 dark:bg-gray-3" />}>
+        <TypographyFigure name={name} />
+      </Suspense>
+    ),
     'video': ({ node: _node, ...props }: React.VideoHTMLAttributes<HTMLVideoElement> & { node?: unknown }) => <video {...props} autoPlay={props.autoPlay ?? true} playsInline />,
     'youtube': ({ src }: { src?: string }) => <YouTube src={src} />,
   }

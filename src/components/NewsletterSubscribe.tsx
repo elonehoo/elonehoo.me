@@ -61,7 +61,7 @@ export function NewsletterSubscribe() {
     <>
       <button
         type="button"
-        className="group relative cursor-pointer bg-transparent p-0 text-gray-9 hover:text-gray-12"
+        className="group relative cursor-pointer bg-transparent p-0 text-[0.875rem] leading-[1.85] text-gray-9 transition-colors hover:text-gray-12"
         onClick={() => {
           setIsOpen(true)
           setStatus('idle')
@@ -69,7 +69,7 @@ export function NewsletterSubscribe() {
         }}
       >
         Subscribe
-        <span className="absolute -right-5.5 bottom-[5px] block h-4 w-4 shrink-0 rounded-sm bg-action/5 p-px text-action/95 op-0 group-hover:op-100">
+        <span className="absolute -right-5.5 bottom-[5px] block h-4 w-4 shrink-0 rounded-sm bg-action/5 p-px text-action/95 op-0 transition-opacity group-hover:op-100">
           <SocialIcon name="RSS" />
         </span>
       </button>

@@ -2,11 +2,13 @@ body {
   --at-apply: scrollbar-hide bg-light dark:bg-black;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: geometricPrecision;
-  font-family: ANWE, ANWT, PingFang SC, Microsoft YaHei, Arial, sans-serif;
-  font-size: 16px;
-  color: rgb(var(--foreground-rgb));
-
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  text-autospace: normal;
+  font-family: ANWE, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--gray-12);
 }
 
 

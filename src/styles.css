@@ -28,7 +28,7 @@ button {
 
 .site-background {
   /* Keep the full canvas, including the drifting leaves, clear of the text column. */
-  --tree-size: min(19vw, 32svh, 19rem, (100vw - 41rem) * .65);
+  --tree-size: min(19vw, 32svh, 19rem, (100vw - 44rem) * .65);
   --tree-bottom: max(4rem, env(safe-area-inset-bottom));
   background-image: linear-gradient(90deg, #fff, rgba(255, 255, 255, .63)), url('/assets/noise.svg'), linear-gradient(hsl(var(--theme-action)) 1px, transparent 0), linear-gradient(90deg, hsl(var(--theme-action)) 1px, #fff 0);
   background-size: auto, auto, 20px 20px, 20px 20px;
@@ -82,6 +82,7 @@ button {
 }
 
 .prose-md h1.home-title {
+  align-items: center;
   gap: 10px;
 }
 
@@ -143,6 +144,7 @@ button {
 
 .toc-link[data-active='true'] {
   color: hsl(var(--theme-action));
+  font-weight: 500;
 }
 
 .embed-frame {

@@ -43,12 +43,15 @@ export function TableOfContents({ pathname }: { pathname: string }) {
 
   return (
     <nav className="toc op-0 lg:fixed lg:right-12 lg:top-12 lg:op-100" aria-label="文章目录">
-      <span className="text-gray-11">Toc</span>
-      <ul className="m-0 list-none p-0">
+      <span className="mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.08em] text-gray-9">Toc</span>
+      <ul className="m-0 list-none space-y-1 p-0">
         {headings.map(heading => (
-          <li key={heading.id} className={heading.level === 3 ? 'pr-3' : ''}>
+          <li
+            key={heading.id}
+            className={heading.level === 3 ? 'pr-3 text-[0.75rem] leading-[1.55]' : 'text-[0.8125rem] leading-[1.55]'}
+          >
             <a
-              className="toc-link text-gray-9 hover:text-gray-12"
+              className="toc-link inline-block text-gray-9 transition-colors hover:text-gray-12"
               data-active={activeId === heading.id}
               href={`#${heading.id}`}
             >

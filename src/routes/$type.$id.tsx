@@ -23,15 +23,15 @@ function ContentDetailPage() {
   const record = Route.useLoaderData()
   return (
     <article>
-      <h1 className="mt-4 flex items-center gap-x-1.5 pt-2 text-18px font-medium before:flex before:content-['#'] before:items-center before:justify-center before:text-action">
+      <h1 className="mt-2 flex items-baseline gap-x-2 text-[1.5rem] font-semibold leading-[1.32] tracking-[-0.02em] text-gray-12 text-balance before:shrink-0 before:select-none before:font-mono before:text-[1rem] before:font-medium before:text-action before:content-['#']">
         {record.title}
       </h1>
-      <div className="mt-1 flex op-50">
-        {record.date && <span>{dayjs(record.date).format('M月D日')}</span>}
-        {record.date && record.duration && <span className="mx-1">•</span>}
+      <div className="mt-2.5 flex items-center gap-x-1.5 text-[0.8125rem] leading-[1.4] tabular-nums text-gray-9">
+        {record.date && <time dateTime={record.date}>{dayjs(record.date).format('M月D日')}</time>}
+        {record.date && record.duration && <span aria-hidden="true">·</span>}
         {record.duration && <span>{record.duration}</span>}
       </div>
-      <div className="prose-md mt-4">
+      <div className="prose-md mt-7">
         <MarkdownContent record={record} />
       </div>
     </article>

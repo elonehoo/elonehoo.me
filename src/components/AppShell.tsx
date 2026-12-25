@@ -11,11 +11,11 @@ function SocialOutline() {
   return (
     <div className="op-0 lg:fixed lg:right-12 lg:top-12 lg:op-100">
       {socialLinks.map(social => (
-        <div key={social.link} className="group relative text-gray-9 hover:text-gray-12">
+        <div key={social.link} className="group relative text-[0.875rem] leading-[1.85] text-gray-9 transition-colors hover:text-gray-12">
           <a href={social.link} target={social.link.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
             {social.label}
           </a>
-          <span className="absolute -right-5.5 bottom-[5px] block h-4 w-4 shrink-0 rounded-sm bg-action/5 p-px text-action/95 op-0 group-hover:op-100">
+          <span className="absolute -right-5.5 bottom-[5px] block h-4 w-4 shrink-0 rounded-sm bg-action/5 p-px text-action/95 op-0 transition-opacity group-hover:op-100">
             <SocialIcon name={social.label} />
           </span>
         </div>
@@ -63,26 +63,26 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div id="page-top" className="site-background min-h-screen p-4 py-10 md:p-12" onDoubleClick={toggleColorMode}>
       <div className="animate-in justify-between fade-in duration-500 md:flex">
-        <main className="page-content flex flex-col gap-y-6 overflow-x-hidden md:max-w-[550px] md:gap-y-0">
+        <main className="page-content flex w-full flex-col gap-y-6 overflow-x-hidden md:max-w-[38rem] md:gap-y-0">
           {children}
           {pathname !== '/' && (
             <div className="mt-10 flex items-center justify-between">
               <button
-                className="flex cursor-pointer items-center gap-x-1 rounded-sm bg-action/80 px-1 py-0.5 text-sm font-medium text-gray-1 hover:bg-action dark:bg-action dark:text-dark"
+                className="flex cursor-pointer items-center gap-x-1 rounded-sm bg-action/80 px-2 py-1 text-[0.8125rem] font-medium text-gray-1 transition-colors hover:bg-action dark:bg-action dark:text-dark"
                 type="button"
                 onClick={() => window.history.back()}
               >
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-3.5 w-3.5" />
                 cd ..
               </button>
-              <a className="flex items-center gap-x-1 rounded-sm bg-action/80 px-1.5 py-1 text-sm font-medium text-gray-1 hover:bg-action dark:bg-action dark:text-dark" href="#page-top">
-                <ArrowUp className="h-4 w-4" />
+              <a className="flex items-center gap-x-1 rounded-sm bg-action/80 px-2 py-1 text-[0.8125rem] font-medium text-gray-1 transition-colors hover:bg-action dark:bg-action dark:text-dark" href="#page-top">
+                <ArrowUp className="h-3.5 w-3.5" />
                 Back to Top
               </a>
             </div>
           )}
-          <footer className="mb-6 mt-10">
-            <a className="relative inline-flex w-fit items-center hover:bg-action hover:text-gray-12" href={siteConfig.footer.license.link} target="_blank" rel="noreferrer">
+          <footer className="mb-6 mt-12 text-[0.8125rem] leading-[1.6] tabular-nums text-gray-9">
+            <a className="relative -mx-1 inline-flex w-fit items-center rounded-sm px-1 transition-colors hover:bg-action hover:text-gray-1" href={siteConfig.footer.license.link} target="_blank" rel="noreferrer">
               {siteConfig.footer.license.text}
             </a>
             <span className="ml-1">{siteConfig.footer.copyright}</span>

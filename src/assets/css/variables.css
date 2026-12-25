@@ -39,8 +39,9 @@ body {
   --gray-12: color(display-p3 0.933 0.933 0.933);
 }
 
-@font-face{
+@font-face {
   font-family: ANWE;
-  src: url("./font/anwt.woff2");
+  src: url("./font/anwt.woff2") format("woff2");
+  font-display: swap;
 }
 

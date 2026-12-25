@@ -6,147 +6,325 @@
   --at-apply: prose-invert;
 }
 
-.prose-md a{
-  --at-apply:
-    items-center gap-x-0.5 px-1 w-fit cursor-pointer relative inline-flex
-    rounded-sm hover:bg-action hover:text-gray-1 dark:hover:text-gray-1
-    after:content-[''] after:absolute after:bottom-px after:left-0
-    after:w-full after:h-px after:bg-action;
+/* Override UnoCSS typography's generated :is(.prose-md) max-width (65ch) & slate tokens */
+.prose-md,
+.dark .prose-md {
+  --un-prose-body: var(--gray-12);
+  --un-prose-headings: var(--gray-12);
+  --un-prose-bold: var(--gray-12);
+  --un-prose-quotes: var(--gray-11);
+  max-width: none;
+  color: var(--gray-12);
+  overflow-wrap: break-word;
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+}
+
+.prose-md > :first-child:not(.typo-demo) {
+  margin-top: 0;
+}
+
+/* Inline prose links: allow natural multi-line wrapping & descender ink-skipping */
+.prose-md a:not(.typo-demo *):not(.navigation-link):not(.heading-anchor):not(.github-card) {
+  display: inline;
+  cursor: pointer;
+  color: inherit;
   font-weight: inherit;
+  border-radius: 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration-line: underline;
+  text-decoration-color: hsl(var(--theme-action) / 0.65);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.24em;
+  text-decoration-skip-ink: auto;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, text-decoration-color 140ms ease;
+}
+
+.prose-md a:not(.typo-demo *):not(.navigation-link):not(.heading-anchor):not(.github-card):hover {
+  background-color: hsl(var(--theme-action));
+  box-shadow: -0.14em 0 0 hsl(var(--theme-action)), 0.14em 0 0 hsl(var(--theme-action));
+  color: var(--gray-1);
+  text-decoration-color: transparent;
+}
+
+.prose-md a:not(.typo-demo *):not(.navigation-link):not(.heading-anchor):not(.github-card):hover code {
+  color: var(--gray-1);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.prose-md a[aria-disabled='true']:not(.typo-demo *) {
+  cursor: default;
+  pointer-events: none;
+  color: var(--gray-9);
+  text-decoration-color: var(--gray-6);
+}
+
+.prose-md a.navigation-link {
   text-decoration: none;
 }
 
-.prose-md a:hover code{
-  --at-apply: text-gray-1;
+.prose-md hr:not(.typo-demo *) {
+  --at-apply:
+    my-9 w-full select-none rounded-full border-none h-px bg-gray-4;
 }
 
-.prose-md a.navigation-link::after {
+/* Body copy: unitless 1.8 line-height with larger 1.15em paragraph separation (内紧外松) */
+.prose-md p:not(.typo-demo *) {
+  margin-block: 1.15em;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.prose-md strong:not(.typo-demo *) {
+  font-weight: 600;
+  color: var(--gray-12);
+}
+
+/* Headings: distinct scale, tighter leading & negative tracking at larger sizes, proximity margins */
+.prose-md :is(h1, h2, h3, h4, h5, h6):not(.typo-demo *) {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  column-gap: 0.45rem;
+  color: var(--gray-12);
+  font-weight: 600;
+  text-wrap: balance;
+  scroll-margin-top: 2.5rem;
+}
+
+.prose-md h1:not(.typo-demo *) {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+
+.prose-md h2:not(.typo-demo *) {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+
+.prose-md h3:not(.typo-demo *) {
+  margin-top: 1.875rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.prose-md h4:not(.typo-demo *) {
+  margin-top: 1.5rem;
+  margin-bottom: 0.375rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.prose-md :is(h5, h6):not(.typo-demo *) {
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.prose-md :is(h1, h2, h3, h4):not(.typo-demo *) + :is(h2, h3, h4, h5, h6):not(.typo-demo *) {
+  margin-top: 0.875rem;
+}
+
+.prose-md :is(h1, h2, h3, h4, h5, h6):not(.typo-demo *) + :is(p, ul, ol, blockquote):not(.typo-demo *) {
+  margin-top: 0;
+}
+
+.prose-md :is(h1, h2, h3, h4, h5, h6):not(.typo-demo *) a.heading-anchor {
+  display: inline;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  text-wrap: balance;
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.prose-md :is(h1, h2, h3, h4, h5, h6):not(.typo-demo *)::before {
+  flex-shrink: 0;
+  user-select: none;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--gray-8);
+}
+
+.prose-md h1:not(.typo-demo *)::before { content: "#"; }
+.prose-md h2:not(.typo-demo *)::before { content: "##"; }
+.prose-md h3:not(.typo-demo *)::before { content: "###"; }
+.prose-md h4:not(.typo-demo *)::before { content: "####"; }
+.prose-md h5:not(.typo-demo *)::before { content: "#####"; }
+.prose-md h6:not(.typo-demo *)::before { content: "######"; }
+
+/* Blockquote: calm typographic color without synthetic Chinese italics */
+.prose-md blockquote:not(.typo-demo *) {
+  margin-block: 1.5em;
+  padding-block: 0.125rem;
+  padding-left: 1rem;
+  border-left: 2px solid hsl(var(--theme-action) / 0.45);
+  border-radius: 0;
+  color: var(--gray-11);
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+  text-wrap: pretty;
+}
+
+.prose-md blockquote:not(.typo-demo *) p {
+  margin-block: 0.65em;
+}
+
+.prose-md blockquote:not(.typo-demo *) p:first-of-type {
+  margin-top: 0;
+}
+
+.prose-md blockquote:not(.typo-demo *) p:last-of-type {
+  margin-bottom: 0;
+}
+
+.prose-md blockquote:not(.typo-demo *) p:first-of-type::before,
+.prose-md blockquote:not(.typo-demo *) p:last-of-type::after {
   content: none;
 }
 
-.prose-md hr {
-  --at-apply:
-    flex select-none my-8 w-[calc(100%-6px)] mx-auto rounded-md
-    border-none transition-colors duration-100 ease-out flex-col
-    h-0.5 bg-gray-4;
+/* Ordered lists: room for two-digit indices with tabular numerals */
+.prose-md ol:not(.typo-demo *) {
+  margin-block: 1.15em;
+  padding-left: 0;
+  list-style: none;
 }
 
-.prose-md p {
-  --at-apply:
-    my-2 leading-loose;
+.prose-md ol:not(.typo-demo *) > li {
+  position: relative;
+  margin-top: 0.55em;
+  padding-left: 1.7em;
+  line-height: 1.78;
+  text-wrap: pretty;
 }
 
-.prose-md :is(h1, h2, h3, h4, h5, h6) {
-  --at-apply: font-medium flex items-center gap-x-1.5 relative pt-2 text-18px;
+.prose-md ol:not(.typo-demo *) > li:first-child {
+  margin-top: 0;
 }
 
-.prose-md :is(h1, h2, h3, h4, h5, h6) a {
-  --at-apply: inline-flex items-center gap-x-0 rounded-none bg-transparent hover:bg-transparent pointer-events-none;
-  &::after { content: none; }
-}
-
-.prose-md :is(h1, h2, h3, h4, h5, h6)::before {
-  --at-apply: text-gray-400 text-sm text-center;
-}
-
-.prose-md h1::before { content: "#"; }
-.prose-md h2::before { content: "##"; }
-.prose-md h3::before { content: "###"; }
-.prose-md h4::before { content: "####"; }
-.prose-md h5::before { content: "#####"; }
-.prose-md h6::before { content: "######"; }
-
-/* blockquote */
-.prose-md blockquote {
-  --at-apply:
-    my-1.6em text-gray-9 font-medium italic text-inherit
-    border-l-4 pl-1em rounded-lg;
-  quotes: "\201C""\201D""\2018""\2019";
-  border-color: color(display-p3 0.85 0.85 0.85 / 0.25);
-}
-
-.prose-md blockquote p:first-of-type::before {
-  content: open-quote;
-}
-.prose-md blockquote p:last-of-type::after {
-  content: close-quote;
-}
-
-/* ol */
-.prose-md ol {
-  --at-apply: my-2 pl-1;
-}
-
-.prose-md ol > li {
-  --at-apply: relative pl-0.95em;
-}
-
-.prose-md ol > li::before {
-  --at-apply: absolute font-500 text-action left-0;
+.prose-md ol:not(.typo-demo *) > li::before {
+  position: absolute;
+  left: 0;
+  color: hsl(var(--theme-action));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   content: counter(list-item, var(--list-counter-style, decimal)) ".";
 }
 
-/* ul */
-.prose-md ul {
-  --at-apply: my-2 pl-1;
+/* Unordered lists: clean accent rail aligned to item text height */
+.prose-md ul:not(.typo-demo *) {
+  margin-block: 1.15em;
+  padding-left: 0;
+  list-style: none;
 }
 
-.prose-md ul > li {
-  --at-apply: pl-1.75em relative mt-1;
+.prose-md ul:not(.typo-demo *) > li {
+  position: relative;
+  margin-top: 0.55em;
+  padding-left: 1.35em;
+  line-height: 1.78;
+  text-wrap: pretty;
 }
 
-.prose-md ul > li::before {
-  --at-apply: absolute content-[""] bg-action/40 rounded-md w-0.5 h-90%;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 0.75em;
+.prose-md ul:not(.typo-demo *) > li:first-child {
+  margin-top: 0;
 }
 
-.prose-md ul ul,
-.prose-md ol ol,
-.prose-md ul ol,
-.prose-md ol ul {
-  --at-apply: mt-1 mb-0;
+.prose-md ul:not(.typo-demo *) > li::before {
+  position: absolute;
+  content: "";
+  left: 0.35em;
+  top: 0.48em;
+  bottom: 0.48em;
+  width: 2px;
+  border-radius: 9999px;
+  background-color: hsl(var(--theme-action) / 0.45);
 }
 
-/* img */
-.prose-md img {
+.prose-md :is(ul, ol):not(.typo-demo *) > li > p {
+  margin-block: 0.5em;
+}
+
+.prose-md :is(ul, ol):not(.typo-demo *) > li > p:first-child {
+  margin-top: 0;
+}
+
+.prose-md :is(ul, ol):not(.typo-demo *) > li > p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-md :is(ul, ol):not(.typo-demo *) :is(ul, ol) {
+  margin-top: 0.45em;
+  margin-bottom: 0;
+}
+
+/* Images */
+.prose-md img:not(.typo-demo *) {
   --at-apply: w-full rounded-md;
 }
-.prose-md p > img {
-  --at-apply: w-full shadow rounded-md my-1;
+.prose-md p:not(.typo-demo *) > img {
+  --at-apply: w-full shadow rounded-md my-2;
 }
 
-/* Table */
-.prose-md table {
-  --at-apply:
-    w-full table-auto text-left text-[0.875em] leading-[1.7142857] my-[2em];
+/* Tables: tabular numerals & balanced headers */
+.prose-md table:not(.typo-demo *) {
+  width: 100%;
+  table-layout: auto;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  margin-block: 1.75em;
 }
 
 table {
-  --at-apply: indent-[0] border-inherit border-collapse;
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
 }
 
-.prose-md thead {
-  --at-apply: font-600 border-b-action/40 border-b border-b-dashed;
+.prose-md thead:not(.typo-demo *) {
+  color: var(--gray-12);
+  font-weight: 600;
+  border-bottom: 1px dashed hsl(var(--theme-action) / 0.45);
 }
 
-.prose-md thead th:first-child {
-  --at-apply: pl-0;
+.prose-md thead:not(.typo-demo *) th {
+  vertical-align: bottom;
+  padding: 0 0.65em 0.6em;
+  text-wrap: balance;
 }
 
-.prose-md thead th {
-  --at-apply: align-bottom pb-[0.5714286em] px-[0.5714286em];
+.prose-md thead:not(.typo-demo *) th:first-child {
+  padding-left: 0;
 }
 
-.prose-md tbody tr {
-  --at-apply: border-b-action/40 border-b;
+.prose-md tbody:not(.typo-demo *) tr {
+  border-bottom: 1px solid hsl(var(--theme-action) / 0.25);
 }
 
-.prose-md tbody td:first-child {
-  --at-apply: pl-0;
+.prose-md tbody:not(.typo-demo *) td {
+  vertical-align: top;
+  padding: 0.65em;
+  color: var(--gray-11);
 }
 
-.prose-md tbody td {
-  --at-apply: align-top p-[0.5714286em];
+.prose-md tbody:not(.typo-demo *) td:first-child {
+  padding-left: 0;
 }

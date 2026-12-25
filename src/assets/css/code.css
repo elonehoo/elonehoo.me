@@ -1,8 +1,10 @@
 /* Markdown code styles — Shiki (vitesse-light / vitesse-dark) */
 
 .prose-md {
-  --vt-md-code-font-size: 14px;
-  --vt-md-code-line-height: 1.5;
+  --vt-md-code-font-size: 0.875em;
+  --vt-md-code-block-font-size: 0.875rem;
+  --vt-md-code-line-height: 1.65;
+  --vt-md-code-font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --code-border: color-mix(in srgb, var(--gray-6) 45%, transparent);
   --code-border-dark: color-mix(in srgb, var(--gray-12) 25%, transparent);
 }
@@ -22,20 +24,24 @@ html.dark .prose-md .shiki span {
 
 /* ---------- inline code ---------- */
 
-.prose-md :not(pre) > code {
-  --at-apply: rounded-1 bg-action/5 text-action/95 px-1.5 py-3px;
+.prose-md :not(pre) > code:not(.typo-demo *) {
+  --at-apply: rounded-[0.3rem] bg-action/6 text-action/95;
+  border: 1px solid hsl(var(--theme-action) / 0.14);
+  padding: 0.1em 0.35em;
+  font-family: var(--vt-md-code-font-family);
   font-size: var(--vt-md-code-font-size);
-  transition: color 0.5s, background-color 0.5s;
+  font-weight: 400;
+  overflow-wrap: break-word;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.prose-md :is(h1, h2, h3, h4, h5, h6) code {
-  font-size: inherit;
+.prose-md :not(pre) > code:not(.typo-demo *)::before,
+.prose-md :not(pre) > code:not(.typo-demo *)::after {
+  content: none;
 }
 
-@media (min-width: 768px) {
-  .prose-md :not(pre) > code {
-    white-space: nowrap;
-  }
+.prose-md :is(h1, h2, h3, h4, h5, h6):not(.typo-demo *) code {
+  font-size: 0.875em;
 }
 
 /* ---------- fenced blocks (pre.shiki) ---------- */
@@ -72,9 +78,11 @@ html.dark .prose-md .shiki span {
 }
 
 .prose-md pre.shiki code {
-  --at-apply: block w-fit min-w-full px-6 py-3.5;
-  font-size: var(--vt-md-code-font-size);
+  --at-apply: block w-fit min-w-full px-5 py-4;
+  font-family: var(--vt-md-code-font-family);
+  font-size: var(--vt-md-code-block-font-size);
   line-height: var(--vt-md-code-line-height);
+  font-variant-numeric: tabular-nums;
   tab-size: 4;
   white-space: pre;
   word-wrap: normal;
