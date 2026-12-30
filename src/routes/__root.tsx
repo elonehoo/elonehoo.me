@@ -53,10 +53,22 @@ function RootDocument({ children }: { children: ReactNode }) {
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         {import.meta.env.DEV && (
-          <script
-            crossOrigin="anonymous"
-            src="/node_modules/react-scan/dist/auto.global.js"
-          />
+          <>
+            {/* React Scan's shadow DOM can miss Tailwind's @property defaults. */}
+            <style>{`
+              #react-scan-root {
+                --tw-translate-x: 0;
+                --tw-translate-y: 0;
+                --tw-border-style: solid;
+              }
+            `}</style>
+            <script
+              crossOrigin="anonymous"
+              src="/node_modules/react-scan/dist/auto.global.js"
+            />
+            {/* Leave 8px beside the 56px TanStack button and align their centers. */}
+            <script>{'window.reactScan?.({ safeArea: { right: 72, bottom: 18 } })'}</script>
+          </>
         )}
         <HeadContent />
       </head>
